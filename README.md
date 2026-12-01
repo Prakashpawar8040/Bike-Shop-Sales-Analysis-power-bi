@@ -38,9 +38,7 @@ Interactive year filter to explore and compare dashboard performance.
 - Hourly sales analysis helps identify high-performing business hours.
 - Interactive filters make it easier to explore sales performance.
 ## 6. Dashboard Screenshot
-## 6. Dashboard Screenshot
-
-![Bike Shop Sales Dashboard](Bike_Shop_Analysis.png)
+![Bike Shop Sales Dashboard](./Bike%20Shop%20Analysis.png)
 ## 7. Project Folder Structure
 ```text
 bike-shop-sales-analysis-power-bi/
