@@ -1,78 +1,74 @@
-# Bike Shop Analysis Project
-This project analyses the sales and profitability data for a bike shop over a two-year period using SQL and Power BI. The objective was to identify trends, generate insights, and recommend strategies for pricing and profitability improvements.
-## Project Overview
-The analysis covered two years of data from the `bike_share_yr_0` and `bike_share_yr_1` tables, as well as a `cost table` detailing costs and pricing. SQL was used to clean and merge the data, while Power BI was used to visualize key metrics and create an interactive dashboard.
-## Dashboard Preview
-Below is a preview of the dashboard created for the Bike Store project:
-[Dashboard Preview] (https:// github.com/Prakashpawar8040/Dashboard-Projects/blob/main/Bike%20Data%20Analysis%20(SQl%2BPowerbi)/Dashboard.png)
-## Tools and Technologies
-- **SQL**: For data cleaning, transformation, and analysis.
-- **Power BI**: For data visualization and dashboard creation.
-## Steps in the Project
-1. **Data Preparation in SQL: **
-   - Combined data from `bike_share_yr_0` and `bike_share_yr_1` using a `UNION ALL` query.
-   - Joined the combined dataset with the `cost table` to calculate revenue and profit.
-   - Calculated the following metrics:
-     - **Revenue**: `riders * price`
-     - **Profit**: `revenue - COGS`
-   Example SQL Query:
-   ```sql
-   WITH cte AS (
-       SELECT * FROM bike_share_yr_0
-       UNION ALL
-       SELECT * FROM bike_share_yr_1
-   )
-   SELECT 
-       dteday, season, a.yr, weekday, hr, rider type, riders, price, COGS,
-       riders * price AS revenue,
-       (riders * price) - COGS AS profit
-   FROM cte AS a
-   LEFT JOIN cost table AS b 
-   ON a.yr = b.yr;
-   ```
-2. **Exporting Results: **
-   - Exported SQL query results to a CSV file for use in Power BI.
-3. **Visualization in Power BI: **
-   - Created an interactive dashboard with the following elements:
-     - **KPI Metrics: ** Total riders, total revenue, and total profit.
-     - **Revenue and Profit Over Time: ** A bar and line chart showing trends over two years.
-     - **Revenue by Season: ** Bar chart visualizing revenue per season.
-     - **Riders Demographics: ** A donut chart showing the proportion of casual vs. registered users.
-     - **Profitability by Hour: ** A heatmap showing revenue across different hours and days of the week.
-## Key Findings
-1. **When Are We Making Money? **
-   - Higher earnings occur during midday and early evening hours (10:00 AM to 3:00 PM).
-   - Wednesday and Friday show significantly higher sales.
-2. **Revenue by Season: **
-   - Season 2 generated the highest revenue, followed by Season 1.
-3. **Rider Demographics: **
-   - Registered users contribute to 81.17% of total revenue.
-   - Casual riders make up 18.83% of total revenue.
-
-4. **KPI Summary: **
-   - Total Riders: 3 million
-   - Total Revenue: $15 Million
-   - Total Profit: $15.14 Million
-## Recommendations
-1. **Conservative Price Increase: **
-   - A 10-15% price increase is recommended to test the market's response without risking significant loss of customers.
-   - For example:
-     - A 10% increase would raise the price from $4.99 to $5.49.
-     - A 15% increase would set the price at approximately $5.74.
-2. **Segmented Pricing Strategy: **
-   - Introduce separate pricing strategies for casual and registered riders based on their sensitivity to price changes.
-3. **Monitor and Adjust: **
-   - Monitor customer feedback and sales data closely after implementing price changes to make necessary adjustments.
-4. **Focus on Peak Hours: **
-   - Optimize resources and staff availability during peak revenue hours (10:00 AM to 3:00 PM).
-## Files in the Repository
-1. **SQL Queries: **
-   - All SQL scripts used for data preparation and analysis.
-2. **CSV Files: **
-   - Exported query results for use in Power BI.
-3. **Power BI Dashboard: **
-   - .pbix file containing the interactive dashboard.
-## Conclusion
-This project provides actionable insights into the bike shop's performance and offers strategies to enhance revenue and profitability. The interactive dashboard allows stakeholders to explore data trends and make data-driven decisions effectively.
-
-
+# Bike Shop Sales Analysis Dashboard | Power BI
+## 1. Project Overview
+This project focuses on analyzing Bike Shop sales data using Microsoft Power BI.
+The interactive dashboard provides insights into total riders, revenue, profit, monthly performance, seasonal revenue, customer demographics, and hourly sales trends.
+## 2. Project Objectives
+- Analyze overall bike shop sales performance.
+- Understand monthly rider and profit trends.
+- Compare revenue across different seasons.
+- Analyze registered and casual rider demographics.
+- Identify sales performance by hour and weekday.
+- Support business decisions through interactive dashboards.
+## 3. Tools & Technologies
+- Microsoft Power BI
+- Power Query
+- DAX (Data Analysis Expressions)
+- Microsoft Excel
+- Data Visualization
+## 4. Dashboard Highlights
+### Key Performance Indicators (KPIs)
+- Total Riders: 3M
+- Total Revenue: $15M
+- Total Profit: Displayed in the dashboard
+### KPI Over Time
+Monthly analysis of total riders and average profit across 2021 and 2022.
+### Revenue By Season
+Comparison of revenue across four seasons.
+### Riders Demographics
+- Registered Riders: 81.17%
+- Casual Riders: 18.83%
+### Hourly Sales Analysis
+Analysis of sales across different hours and weekdays to identify high-performing periods.
+### Year Slicer
+Interactive year filter to explore and compare dashboard performance.
+## 5. Key Business Insights
+- Registered riders represent the majority of customers.
+- Revenue performance varies across the four seasons.
+- Monthly trends help understand rider activity and profitability.
+- Hourly sales analysis helps identify high-performing business hours.
+- Interactive filters make it easier to explore sales performance.
+## 6. Dashboard Screenshot
+![Bike Shop Sales Dashboard](Screenshots/bike_shop_dashboard.png)
+## 7. Project Folder Structure
+```text
+bike-shop-sales-analysis-power-bi/
+│
+├── README.md
+│
+├── PowerBI/
+│   └── Bike_Shop_Sales_Dashboard.pbix
+│
+├── Dataset/
+│   └── bike_sales_data.csv
+│
+├── Screenshots/
+│   └── bike_shop_dashboard.png
+│
+└── Documentation/
+    ├── Project_Overview.md
+    └── Insights.md
+```
+## 8. How to Use This Project
+1. Download the Power BI dashboard file.
+2. Open the `.pbix` file using Microsoft Power BI Desktop.
+3. Connect or refresh the source dataset if required.
+4. Explore the KPI cards and charts.
+5. Use the year slicer to filter the dashboard.
+6. Analyze sales trends and customer demographics.
+## 9. Conclusion
+This project demonstrates how Microsoft Power BI can transform raw sales data into meaningful business insights through interactive dashboards, KPI analysis, and data visualization.
+## 10. Author
+**Prakash Pawar**
+Skills: Power BI | Excel | SQL | Python | Data Analytics
+---
+*This project is created for learning, portfolio development, and demonstrating practical data analytics skills.*
